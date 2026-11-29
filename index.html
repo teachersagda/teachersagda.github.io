@@ -304,7 +304,8 @@ function playGag() {
   const startX = Math.min(sr.width - pw, tx + pw * 1.4);
   // wide screens: the pencil rests beside the headline; phones have no free room, so it hops out of the frame
   const roomy = sr.width > 640 && sr.width - stage.querySelector('h1').scrollWidth > pw * 1.2;
-  const restX = roomy ? sr.width - pw : sr.width + pw * 0.4, restY = roomy ? ph * 0.1 : -ph * 1.6;
+  const rtl = document.documentElement.dir === 'rtl';   // Arabic text starts on the right, so the free side is the left
+  const restX = roomy ? (rtl ? 0 : sr.width - pw) : (rtl ? -pw * 1.4 : sr.width + pw * 0.4), restY = roomy ? ph * 0.1 : -ph * 1.6;
   const A = (el, k, o) => { const a = el.animate(k, { fill: 'both', ...o }); running.push(a); return a; };
   A(stage, [{ opacity: 0, filter: 'blur(10px)', translate: '0 1rem' }, { opacity: 1, filter: 'blur(0)', translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
   A(extra, [{ color: 'var(--ink)' }, { color: 'var(--rubber)' }], { delay: 650, duration: 220 });                // the mistake is noticed

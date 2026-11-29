@@ -126,7 +126,7 @@ p { margin: 0 0 var(--line); max-width: 40ch; }
 .grade[aria-pressed="true"] svg path { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1); }
 .pick { min-block-size: calc(var(--line) * 3); }
 .pick[hidden] { display: block; visibility: hidden; }
-@media (min-width: 56rem) { .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem); gap: 3rem; align-items: start; } }
+@media (min-width: 56rem) { .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: 3rem; align-items: start; } }
 
 .photo { inline-size: min(100%, 19rem); margin: var(--line) auto 0; background: #fff; padding: .6rem .6rem 2.4rem; rotate: -2deg; position: relative; box-shadow: 0 .4rem 1rem rgb(45 42 112 / .16); }
 [dir="rtl"] .photo { rotate: 2deg; }
@@ -146,6 +146,24 @@ footer { padding-block-start: var(--line); font-size: .9rem; opacity: .75; }
     .photo { animation: lift linear both; animation-timeline: view(); }
   }
 }
+
+/* ---------- "spot the mistake" mini quiz (worksheet clipped to the page) ---------- */
+.quiz { position: relative; background: #fff; padding: 2rem 1.4rem 1.5rem; margin-block-start: var(--line); rotate: -1.5deg; box-shadow: 0 1rem 1.6rem -.8rem rgb(45 42 112 / .35);
+  background-image: linear-gradient(to bottom, transparent 1.95rem, #E4EEF9 1.95rem, #E4EEF9 2rem); background-size: 100% 2rem; }
+[dir="rtl"] .quiz { rotate: 1.5deg; }
+.quiz .clip { position: absolute; inset-block-start: -1.1rem; inset-inline-start: 1.6rem; inline-size: 1.4rem; block-size: 3.4rem; border: 3px solid #9aa3b2; border-radius: 1rem; }
+.quiz h3 { font-weight: 700; font-size: 1.35rem; line-height: 1.3; margin: 0 0 .25rem; }
+.q-help { margin: 0 0 1rem; font-size: .98rem; line-height: 1.5; }
+.q-sentence { display: flex; flex-wrap: wrap; gap: .35rem .45rem; margin: 0 0 .75rem; font-weight: 600; font-size: 1.45rem; line-height: 1.2; padding-block-start: 1.4rem; }
+.q-word { position: relative; font: inherit; color: var(--ink); background: none; border: 0; border-block-end: 2px dashed rgb(45 42 112 / .25); padding: .2rem .15rem; cursor: pointer; min-block-size: 2.75rem; border-radius: 4px; }
+.q-word:hover { background: #FFF1B8; }
+.q-word.wrong-pick { animation: nope .35s; }
+@keyframes nope { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+.q-word.fixed { color: rgb(45 42 112 / .45); text-decoration: line-through var(--pencil) 3px; border-color: transparent; cursor: default; }
+.q-fix { position: absolute; inset-block-end: 100%; inset-inline-start: 50%; translate: -50% -.1rem; font-size: 1.15rem; color: var(--ink); background: #FFF1B8; padding: .05rem .4rem; border-radius: 4px; white-space: nowrap; }
+.q-msg { min-block-size: 1.6rem; margin: 0 0 .5rem; font-weight: 600; }
+.q-next { font: 600 1rem/1 var(--font); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: .7rem 1.2rem; min-block-size: 2.75rem; cursor: pointer; }
+
 html:not(.ready) .copy h1, html:not(.ready) .gag-line { opacity: 0; }
 </style>
 </head>
@@ -162,8 +180,7 @@ html:not(.ready) .copy h1, html:not(.ready) .gag-line { opacity: 0; }
         <p class="gag-line" id="gagAr" lang="en" dir="ltr" hidden></p>
         <h1 id="h1"></h1>
         <p class="lead" data-t="lead"></p>
-        <a class="wa" data-wa href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span data-t="wa"></span></a>
-        <a class="phone" href="tel:+20101824357"><span class="nums">+20101824357</span></a>
+        <a class="wa" data-wa target="_blank" rel="noopener" href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span data-t="wa"></span></a>
       </div>
       <div class="art" aria-hidden="true"><div class="shadow"></div><img id="pencil" src="assets/pencil.webp" alt="" width="629" height="640" fetchpriority="high"></div>
     </section>
@@ -191,23 +208,23 @@ html:not(.ready) .copy h1, html:not(.ready) .gag-line { opacity: 0; }
         <p data-t="gr_p"></p>
         <div class="grades" id="grades" role="group" aria-labelledby="h-gr"></div>
         <div class="pick" id="pick" aria-live="polite" hidden>
-          <a class="wa" id="pickWa" href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span id="pickTxt"></span></a>
+          <a class="wa" id="pickWa" target="_blank" rel="noopener" href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span id="pickTxt"></span></a>
         </div>
       </div>
-      <figure class="photo">
+      <aside class="quiz" aria-labelledby="q-h">
         <span class="clip" aria-hidden="true"></span>
-        <video controls playsinline preload="none" loading="lazy" width="720" height="1280" poster="assets/video-poster.webp" aria-describedby="vcap">
-          <source src="assets/sagda-video.mp4" type="video/mp4">
-        </video>
-        <figcaption id="vcap" data-t="vcap"></figcaption>
-      </figure>
+        <h3 id="q-h" data-t="q_h"></h3>
+        <p class="q-help" data-t="q_help"></p>
+        <p class="q-sentence" id="qSentence" lang="en" dir="ltr"></p>
+        <p class="q-msg" id="qMsg" aria-live="polite"></p>
+        <button type="button" class="q-next" id="qNext" hidden data-t="q_next"></button>
+      </aside>
     </section>
 
     <section class="part end" aria-labelledby="h-end">
       <h2 id="h-end" data-t="end_h"></h2>
       <p data-t="end_p"></p>
-      <a class="wa" data-wa href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span data-t="wa2"></span></a>
-      <a class="phone" href="tel:+20101824357"><span class="nums">+20101824357</span></a>
+      <a class="wa" data-wa target="_blank" rel="noopener" href="https://wa.me/20101824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span data-t="wa2"></span></a>
     </section>
   </main>
   <footer data-t="foot"></footer>
@@ -228,7 +245,8 @@ const T = {
     gr_h: 'Which grade is your child in?', gr_p: 'Tap a grade to book a place.',
     pick: g => `Book a place for Grade ${g}`, msg: g => `Hello Teacher Sagda, I'd like to book English revision for Grade ${g}.`,
     hello: "Hello Teacher Sagda, I'd like to book a place for English revision.",
-    vcap: 'Spot the mistake?', end_h: 'Ready to book a place?', end_p: 'Send me a message and tell me your child’s grade.',
+    q_h: 'Spot the mistake', q_help: 'Tap the word that’s wrong.', q_next: 'Next sentence', q_ok: 'Well done! That’s revision.', q_try: 'Not that one. Try another word.',
+    end_h: 'Ready to book a place?', end_p: 'Send me a message and tell me your child’s grade.',
     foot: 'Teacher Sagda · Online English revision for Grades 1–6',
     switchTo: 'العربية', switchLabel: 'عرض الصفحة بالعربية', switchLang: 'ar',
   },
@@ -245,7 +263,8 @@ const T = {
     gr_h: 'في أي صف طفلك؟', gr_p: 'اضغط على الصف لحجز مكان.',
     pick: g => `احجز مكانًا للصف ${g}`, msg: g => `مرحبًا Teacher Sagda، أريد حجز مراجعة إنجليزي للصف ${g}.`,
     hello: 'مرحبًا Teacher Sagda، أريد حجز مكان لمراجعة الإنجليزي.',
-    vcap: 'هل لاحظت الخطأ؟', end_h: 'جاهز لحجز مكانك؟', end_p: 'أرسل لي رسالة وأخبرني بصف طفلك.',
+    q_h: 'اكتشف الخطأ', q_help: 'اضغط على الكلمة الخطأ.', q_next: 'الجملة التالية', q_ok: 'أحسنت! هذه هي المراجعة.', q_try: 'ليست هذه. جرّب كلمة أخرى.',
+    end_h: 'جاهز لحجز مكانك؟', end_p: 'أرسل لي رسالة وأخبرني بصف طفلك.',
     foot: '<span class="nums">Teacher Sagda</span> · مراجعة إنجليزي أونلاين للصفوف <span class="nums">1–6</span>',
     switchTo: 'English', switchLabel: 'Show the page in English', switchLang: 'en',
   },
@@ -279,6 +298,7 @@ function render(lang) {
   }
   $('#pick').hidden = true;
   document.querySelectorAll('a[data-wa]').forEach(a => a.href = `https://wa.me/${WA}?text=${encodeURIComponent(L.hello)}`);
+  showQ();
   if (booted) playGag();
 }
 function pickGrade(g, btn) {
@@ -287,6 +307,33 @@ function pickGrade(g, btn) {
   $('#pickTxt').textContent = L.pick(g);
   $('#pickWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(L.msg(g))}`;
   $('#pick').hidden = false;
+}
+
+
+/* "spot the mistake": tap the wrong word, the pencil crosses it out and writes the right one */
+const QS = [
+  { words: ['She', 'go', 'to', 'school', 'every', 'day.'], wrong: 1, fix: 'goes' },
+  { words: ['I', 'have', 'two', 'cat.'], wrong: 3, fix: 'cats.' },
+  { words: ['They', 'is', 'my', 'friends.'], wrong: 1, fix: 'are' },
+  { words: ['He', 'can', 'swims', 'fast.'], wrong: 2, fix: 'swim' },
+];
+let qi = 0;
+function showQ() {
+  const L = T[document.documentElement.lang], q = QS[qi % QS.length], box = $('#qSentence');
+  box.innerHTML = ''; $('#qMsg').textContent = ''; $('#qNext').hidden = true;
+  q.words.forEach((w, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'q-word'; b.textContent = w;
+    b.addEventListener('click', () => {
+      if (b.classList.contains('fixed') || !$('#qNext').hidden) return;
+      if (i === q.wrong) {
+        b.classList.add('fixed'); b.insertAdjacentHTML('beforeend', `<span class="q-fix">${q.fix}</span>`);
+        $('#qMsg').textContent = L.q_ok; $('#qNext').hidden = false; $('#qNext').focus({ preventScroll: true });
+      } else {
+        b.classList.remove('wrong-pick'); void b.offsetWidth; b.classList.add('wrong-pick'); $('#qMsg').textContent = L.q_try;
+      }
+    });
+    box.append(b);
+  });
 }
 
 /* The one orchestrated moment: the big pencil leaves its spot, flips, rubs out the extra "s", and goes back. */
@@ -332,6 +379,7 @@ function playGag() {
 
 const saved = localStorage.getItem('lang');
 render(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
+$('#qNext').addEventListener('click', () => { qi++; showQ(); });
 $('#lang').addEventListener('click', () => { const next = T[document.documentElement.lang].switchLang; localStorage.setItem('lang', next); render(next); });
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1000))]).then(() => { booted = true; playGag(); });
 addEventListener('resize', () => running.forEach(a => a.finish()), { passive: true });

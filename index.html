@@ -339,13 +339,18 @@ function showQ() {
 /* The one orchestrated moment: the big pencil leaves its spot, flips, rubs out the extra "s", and goes back. */
 let running = [];
 function playGag() {
-  running.forEach(a => a.cancel()); running = [];
+  running.forEach(a => a.cancel()); running = []; clearTimeout(playGag.t);
   const pencil = $('#pencil'), gag = $('#gag');
   const extra = gag.querySelector('.extra'), tail = gag.querySelector('.w-b'), line = gag.querySelector('.underline path');
   extra.style.cssText = ''; tail.style.cssText = ''; line.style.strokeDashoffset = 1;
   document.documentElement.classList.add('ready');
-  const done = () => { extra.style.display = 'none'; line.style.strokeDashoffset = 0; };
-  if (reduce.matches) { done(); return; }
+  // final state is rebuilt as plain text, so it is clean on every browser (iPhone Safari left the letters overlapped)
+  const settle = () => {
+    running.filter(a => a.effect && (a.effect.target === tail || a.effect.target === extra)).forEach(a => a.cancel());
+    extra.remove(); gag.querySelector('.w-a').textContent = 'revision'; tail.remove();
+    line.style.strokeDashoffset = 0;
+  };
+  if (reduce.matches) { settle(); return; }
   const A = (el, k, o) => { const a = el.animate(k, { fill: 'both', ...o }); running.push(a); return a; };
   const heading = document.querySelectorAll('#gagAr, #h1');
   heading.forEach((h, i) => A(h, [{ opacity: 0, translate: '0 .8rem', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { delay: i * 60, duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' }));
@@ -370,10 +375,10 @@ function playGag() {
     { offset: 1,   transform: 'translate(0px,0px) rotate(360deg) scale(1)' },
   ], { delay: 600, duration: 3400, easing: 'ease-in-out' });
   A(extra, [{ color: 'var(--ink)' }, { color: 'var(--rubber)' }], { delay: 700, duration: 250 });          // the mistake is marked first
-  A(extra, [{ scale: '1 1', opacity: 1 }, { scale: '1.1 .6', opacity: .6, offset: .5 }, { scale: '0 0', opacity: 0 }], { delay: 1800, duration: 420, easing: 'ease-in' });
+  A(extra, [{ transform: 'scale(1,1)', opacity: 1 }, { transform: 'scale(1.1,.6)', opacity: .6, offset: .5 }, { transform: 'scale(0,0)', opacity: 0 }], { delay: 1800, duration: 420, easing: 'ease-in' });
   const sw = er.width;
-  A(tail, [{ translate: '0 0' }, { translate: `${-sw * 1.08}px 0`, offset: .7 }, { translate: `${-sw}px 0` }], { delay: 2450, duration: 520, easing: 'cubic-bezier(.3,1.2,.5,1)' })
-    .finished.then(() => { extra.style.display = 'none'; running.filter(a => a.effect.target === tail || a.effect.target === extra).forEach(a => a.cancel()); }).catch(() => {});
+  A(tail, [{ transform: 'translateX(0)' }, { transform: `translateX(${-sw * 1.08}px)`, offset: .7 }, { transform: `translateX(${-sw}px)` }], { delay: 2450, duration: 520, easing: 'cubic-bezier(.3,1.2,.5,1)' });
+  playGag.t = setTimeout(settle, 3020);
   A(line, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 3100, duration: 450, easing: 'cubic-bezier(.3,.7,.2,1)' });   // approved
 }
 

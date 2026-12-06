@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/pencil.webp" fetchpriority="high">
 <style>
 :root {
@@ -57,15 +57,15 @@ a { color: inherit; }
 /* ---------- top bar ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: calc(var(--line) * 2); }
 .top img { inline-size: clamp(8rem, 6rem + 7vw, 11rem); block-size: auto; }
-.lang { min-block-size: 2.75rem; min-inline-size: 2.75rem; font: 600 .95rem/1 var(--font); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: .55rem 1.05rem; cursor: pointer; }
+.lang { min-block-size: 2.75rem; min-inline-size: 2.75rem; font: 600 .95rem/1 var(--font); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 12px; padding: .55rem 1.05rem; cursor: pointer; }
 .lang:hover { background: #fff; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; padding-block: calc(var(--line) * 2) calc(var(--line) * 2); display: grid; gap: var(--line) 2rem; }
 .copy { position: relative; z-index: 1; }
-.hero h1 { font-weight: 700; font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.4rem); line-height: 1.02; letter-spacing: -0.025em; margin: 0; max-width: 13ch; text-wrap: balance; }
+.hero h1 { font-weight: 600; font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.4rem); line-height: 1.02; letter-spacing: -0.025em; margin: 0; max-width: 13ch; text-wrap: balance; }
 :lang(ar) .hero h1 { letter-spacing: 0; line-height: 1.35; max-width: 16ch; font-size: clamp(2.3rem, 1.4rem + 3.8vw, 4.6rem); }
-.gag-line { font-weight: 700; font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.4rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 .4rem; text-align: left; }
+.gag-line { font-weight: 600; font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.4rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 .4rem; text-align: left; }
 [dir="rtl"] .gag-line { text-align: right; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem); }
 .gag { white-space: nowrap; position: relative; display: inline-block; }
 .gag span { display: inline-block; }
@@ -78,7 +78,6 @@ a { color: inherit; }
 
 .art { position: relative; justify-self: end; inline-size: clamp(9rem, 40vw, 13rem); margin-block-start: calc(var(--line) * -1); }
 .art img { inline-size: 100%; block-size: auto; filter: drop-shadow(0 1.2rem 1.4rem rgb(45 42 112 / .22)); transform-origin: 50% 50%; will-change: transform; }
-.art .shadow { position: absolute; inset-inline: 18% 18%; inset-block-end: -.6rem; block-size: 1rem; border-radius: 50%; background: rgb(45 42 112 / .14); filter: blur(6px); }
 @media (min-width: 56rem) {
   .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; padding-block: calc(var(--line) * 2) calc(var(--line) * 3); }
   .art { inline-size: min(100%, 27rem); justify-self: center; margin: 0; }
@@ -89,13 +88,12 @@ a { color: inherit; }
 .wa:hover { translate: 0 2px; box-shadow: 0 .2rem 0 #1b1946; }
 .wa:active { translate: 0 .35rem; box-shadow: 0 0 0 #1b1946; }
 .wa svg { inline-size: 1.5rem; block-size: 1.5rem; flex: none; }
-.phone { display: inline-block; margin-block-start: .8rem; font-size: 1rem; opacity: .8; text-decoration: none; padding-block: .4rem; } .phone:hover { text-decoration: underline; }
 .nums { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
 /* ---------- sections ---------- */
 section.part { padding-block: calc(var(--line) * 1.25); position: relative; }
 @media (min-width: 56rem) { body { font-size: 1.15rem; } }
-h2 { font-weight: 700; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 var(--line); text-wrap: balance; }
+h2 { font-weight: 600; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 var(--line); text-wrap: balance; }
 :lang(ar) h2 { letter-spacing: 0; line-height: 1.5; }
 p { margin: 0 0 var(--line); max-width: 40ch; }
 .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
@@ -103,21 +101,23 @@ p { margin: 0 0 var(--line); max-width: 40ch; }
 .ticks li { padding-inline-start: 3rem; }
 .ticks svg { position: absolute; inset-inline-start: 0; inset-block-start: .35rem; inline-size: 2.2rem; block-size: 2.2rem; }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: calc(var(--line) * 1.25); }
-@media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .ticks { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 4rem; } }
+@media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .end { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: center; }
+  .end h2, .end p { grid-column: 1; } .end p { margin-block-end: 0; } .end .wa { grid-column: 2; grid-row: 1 / span 2; } }
 .steps li { position: relative; padding: 1.4rem 1.3rem 1.5rem; background: #FFF1B8; box-shadow: 0 .9rem 1.2rem -.7rem rgb(45 42 112 / .35); rotate: -1.2deg; }
 .steps li:nth-child(2) { background: #DCEBFA; rotate: 1deg; }
 .steps li:nth-child(3) { background: #FFDDE4; rotate: -.6deg; }
 .steps li::before { content: ""; position: absolute; inset-block-start: -.7rem; inset-inline-start: 50%; translate: -50% 0; inline-size: 4.5rem; block-size: 1.4rem; background: rgb(255 255 255 / .6); box-shadow: 0 0 0 1px rgb(45 42 112 / .06); rotate: -3deg; }
 [dir="rtl"] .steps li::before { translate: 50% 0; }
-.steps .num { display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; font-weight: 700; font-size: 1.3rem; position: relative; margin-block-end: .5rem; }
+.steps .num { display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; font-weight: 600; font-size: 1.3rem; position: relative; margin-block-end: .5rem; }
 .steps .num svg { position: absolute; inset: -.35rem; inline-size: calc(100% + .7rem); block-size: calc(100% + .7rem); }
-.steps h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.35; margin: 0 0 .3rem; }
+.steps h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.35; margin: 0 0 .3rem; }
 .steps p { margin: 0; line-height: 1.6; }
 
 .grades { display: grid; grid-template-columns: repeat(3, minmax(0, 5.5rem)); gap: .9rem; margin-block-end: var(--line); }
 @media (min-width: 56rem) { .grades { grid-template-columns: repeat(6, minmax(0, 5.5rem)); } }
 
-.grade { position: relative; font: 700 clamp(2.2rem, 1.8rem + 1.6vw, 3rem)/1 var(--font); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 14px; aspect-ratio: 1; min-block-size: 3.5rem; cursor: pointer; display: grid; place-items: center; box-shadow: 0 .3rem 0 var(--ink); transition: translate .12s, box-shadow .12s; }
+.grade { position: relative; font: 500 clamp(2.2rem, 1.8rem + 1.6vw, 3rem)/1 var(--font); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 14px; aspect-ratio: 1; min-block-size: 3.5rem; cursor: pointer; display: grid; place-items: center; box-shadow: 0 .3rem 0 var(--ink); transition: translate .12s, box-shadow .12s; }
 .grade:hover { translate: 0 2px; box-shadow: 0 .18rem 0 var(--ink); }
 .grade[aria-pressed="true"] { background: #FFF1B8; }
 .grade small { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; margin-block-end: .15rem; opacity: .8; }
@@ -128,11 +128,6 @@ p { margin: 0 0 var(--line); max-width: 40ch; }
 .pick[hidden] { display: block; visibility: hidden; }
 @media (min-width: 56rem) { .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: 3rem; align-items: start; } }
 
-.photo { inline-size: min(100%, 19rem); margin: var(--line) auto 0; background: #fff; padding: .6rem .6rem 2.4rem; rotate: -2deg; position: relative; box-shadow: 0 .4rem 1rem rgb(45 42 112 / .16); }
-[dir="rtl"] .photo { rotate: 2deg; }
-.photo .clip { position: absolute; inset-block-start: -1.1rem; inset-inline-start: 1.6rem; inline-size: 1.4rem; block-size: 3.4rem; border: 3px solid #9aa3b2; border-radius: 1rem; }
-.photo video { inline-size: 100%; block-size: auto; aspect-ratio: 9 / 16; background: var(--paper); }
-.photo figcaption { font-weight: 600; font-size: 1rem; text-align: center; margin-block-start: .6rem; }
 .end h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.15; }
 footer { padding-block-start: var(--line); font-size: .9rem; opacity: .75; }
 
@@ -142,8 +137,6 @@ footer { padding-block-start: var(--line); font-size: .9rem; opacity: .75; }
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     .draw path { animation: pen linear both; animation-timeline: view(); animation-range: entry 60% cover 45%; }
-    @keyframes lift { entry 0% { translate: 0 1.5rem; } contain 40% { translate: 0 -0.6rem; box-shadow: 0 1.4rem 2rem rgb(45 42 112 / .22); } exit 100% { translate: 0 -1rem; } }
-    .photo { animation: lift linear both; animation-timeline: view(); }
   }
 }
 
@@ -152,7 +145,7 @@ footer { padding-block-start: var(--line); font-size: .9rem; opacity: .75; }
   background-image: linear-gradient(to bottom, transparent 1.95rem, #E4EEF9 1.95rem, #E4EEF9 2rem); background-size: 100% 2rem; }
 [dir="rtl"] .quiz { rotate: 1.5deg; }
 .quiz .clip { position: absolute; inset-block-start: -1.1rem; inset-inline-start: 1.6rem; inline-size: 1.4rem; block-size: 3.4rem; border: 3px solid #9aa3b2; border-radius: 1rem; }
-.quiz h3 { font-weight: 700; font-size: 1.35rem; line-height: 1.3; margin: 0 0 .25rem; }
+.quiz h3 { font-weight: 600; font-size: 1.35rem; line-height: 1.3; margin: 0 0 .25rem; }
 .q-help { margin: 0 0 1rem; font-size: .98rem; line-height: 1.5; }
 .q-sentence { display: flex; flex-wrap: wrap; gap: .35rem .45rem; margin: 0 0 .75rem; font-weight: 600; font-size: 1.45rem; line-height: 1.2; padding-block-start: 1.4rem; }
 .q-word { position: relative; font: inherit; color: var(--ink); background: none; border: 0; border-block-end: 2px dashed rgb(45 42 112 / .25); padding: .2rem .15rem; cursor: pointer; min-block-size: 2.75rem; border-radius: 4px; }
@@ -162,7 +155,7 @@ footer { padding-block-start: var(--line); font-size: .9rem; opacity: .75; }
 .q-word.fixed { color: rgb(45 42 112 / .45); text-decoration: line-through var(--pencil) 3px; border-color: transparent; cursor: default; }
 .q-fix { position: absolute; inset-block-end: 100%; inset-inline-start: 50%; translate: -50% -.1rem; font-size: 1.15rem; color: var(--ink); background: #FFF1B8; padding: .05rem .4rem; border-radius: 4px; white-space: nowrap; }
 .q-msg { min-block-size: 1.6rem; margin: 0 0 .5rem; font-weight: 600; }
-.q-next { font: 600 1rem/1 var(--font); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: .7rem 1.2rem; min-block-size: 2.75rem; cursor: pointer; }
+.q-next { font: 600 1rem/1 var(--font); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 12px; padding: .7rem 1.2rem; min-block-size: 2.75rem; cursor: pointer; }
 
 html:not(.ready) .copy h1, html:not(.ready) .gag-line { opacity: 0; }
 </style>
@@ -182,7 +175,7 @@ html:not(.ready) .copy h1, html:not(.ready) .gag-line { opacity: 0; }
         <p class="lead" data-t="lead"></p>
         <a class="wa" data-wa target="_blank" rel="noopener" href="https://wa.me/201011824357"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg><span data-t="wa"></span></a>
       </div>
-      <div class="art" aria-hidden="true"><div class="shadow"></div><img id="pencil" src="assets/pencil.webp" alt="" width="629" height="640" fetchpriority="high"></div>
+      <div class="art" aria-hidden="true"><img id="pencil" src="assets/pencil.webp" alt="" width="629" height="640" fetchpriority="high"></div>
     </section>
 
     <section class="part" aria-labelledby="h-get">
@@ -235,36 +228,36 @@ const WA = '201011824357';
 const T = {
   en: {
     title: 'Teacher Sagda · Online English revision, Grades 1–6',
-    lead: '8 one-hour lessons a month, online, with Teacher Sagda.',
+    lead: '8 one-hour lessons a month, online, with Teacher Sagda',
     wa: 'Book a place on WhatsApp', wa2: 'Message me on WhatsApp',
     get_h: 'What your child gets', get1: '8 lessons every month', get2: '1 hour each lesson', get3: 'Online, from home', get4: 'Grades 1 to 6',
     how_h: 'How it works',
-    s1t: 'Message me on WhatsApp', s1d: 'Tell me your child’s grade and I’ll book a place.',
-    s2t: 'Join the lesson online', s2d: 'Your child joins from home.',
-    s3t: 'Revise every week', s3d: '8 one-hour lessons a month.',
-    gr_h: 'Which grade is your child in?', gr_p: 'Tap a grade to book a place.',
+    s1t: 'Message me on WhatsApp', s1d: 'Tell me your child’s grade and I’ll book a place',
+    s2t: 'Join the lesson online', s2d: 'Your child joins from home',
+    s3t: 'Revise every week', s3d: '8 one-hour lessons a month',
+    gr_h: 'Which grade is your child in?', gr_p: 'Tap a grade to book a place',
     pick: g => `Book a place for Grade ${g}`, msg: g => `Hello Teacher Sagda, I'd like to book English revision for Grade ${g}.`,
     hello: "Hello Teacher Sagda, I'd like to book a place for English revision.",
-    q_h: 'Spot the mistake', q_help: 'Tap the word that’s wrong.', q_next: 'Next sentence', q_ok: 'Well done! That’s revision.', q_try: 'Not that one. Try another word.',
-    end_h: 'Ready to book a place?', end_p: 'Send me a message and tell me your child’s grade.',
+    q_h: 'Spot the mistake', q_help: 'Tap the word that’s wrong', q_next: 'Next sentence', q_ok: 'Well done, that’s revision', q_try: 'Not that one, try another word',
+    end_h: 'Ready to book a place?', end_p: 'Send me a message and tell me your child’s grade',
     foot: 'Teacher Sagda · Online English revision for Grades 1–6',
     switchTo: 'العربية', switchLabel: 'عرض الصفحة بالعربية', switchLang: 'ar',
   },
   ar: {
     title: 'Teacher Sagda · مراجعة إنجليزي أونلاين للصفوف 1–6',
     h1: 'مراجعة اللغة الإنجليزية للصفوف <span class="nums">1–6</span>',
-    lead: '8 حصص في الشهر، ساعة لكل حصة، أونلاين مع <span class="nums">Teacher Sagda</span>.',
+    lead: '8 حصص في الشهر، ساعة لكل حصة، أونلاين مع <span class="nums">Teacher Sagda</span>',
     wa: 'احجز مكانك على واتساب', wa2: 'راسلني على واتساب',
     get_h: 'ماذا يحصل طفلك؟', get1: '8 حصص كل شهر', get2: 'ساعة لكل حصة', get3: 'أونلاين من البيت', get4: 'من الصف الأول إلى السادس',
     how_h: 'كيف تتم الحصص؟',
-    s1t: 'راسلني على واتساب', s1d: 'أخبرني بصف طفلك وسأحجز له مكانًا.',
-    s2t: 'انضم إلى الحصة أونلاين', s2d: 'يحضر طفلك الحصة من البيت.',
-    s3t: 'مراجعة كل أسبوع', s3d: '8 حصص في الشهر، ساعة لكل حصة.',
-    gr_h: 'في أي صف طفلك؟', gr_p: 'اضغط على الصف لحجز مكان.',
+    s1t: 'راسلني على واتساب', s1d: 'أخبرني بصف طفلك وسأحجز له مكانًا',
+    s2t: 'انضم إلى الحصة أونلاين', s2d: 'يحضر طفلك الحصة من البيت',
+    s3t: 'مراجعة كل أسبوع', s3d: '8 حصص في الشهر، ساعة لكل حصة',
+    gr_h: 'في أي صف طفلك؟', gr_p: 'اضغط على الصف لحجز مكان',
     pick: g => `احجز مكانًا للصف ${g}`, msg: g => `مرحبًا Teacher Sagda، أريد حجز مراجعة إنجليزي للصف ${g}.`,
     hello: 'مرحبًا Teacher Sagda، أريد حجز مكان لمراجعة الإنجليزي.',
-    q_h: 'اكتشف الخطأ', q_help: 'اضغط على الكلمة الخطأ.', q_next: 'الجملة التالية', q_ok: 'أحسنت! هذه هي المراجعة.', q_try: 'ليست هذه. جرّب كلمة أخرى.',
-    end_h: 'جاهز لحجز مكانك؟', end_p: 'أرسل لي رسالة وأخبرني بصف طفلك.',
+    q_h: 'اكتشف الخطأ', q_help: 'اضغط على الكلمة الخطأ', q_next: 'الجملة التالية', q_ok: 'أحسنت، هذه هي المراجعة', q_try: 'ليست هذه، جرّب كلمة أخرى',
+    end_h: 'جاهز لحجز مكانك؟', end_p: 'أرسل لي رسالة وأخبرني بصف طفلك',
     foot: '<span class="nums">Teacher Sagda</span> · مراجعة إنجليزي أونلاين للصفوف <span class="nums">1–6</span>',
     switchTo: 'English', switchLabel: 'Show the page in English', switchLang: 'en',
   },
@@ -353,7 +346,7 @@ function playGag() {
   if (reduce.matches) { settle(); return; }
   const A = (el, k, o) => { const a = el.animate(k, { fill: 'both', ...o }); running.push(a); return a; };
   const heading = document.querySelectorAll('#gagAr, #h1');
-  heading.forEach((h, i) => A(h, [{ opacity: 0, translate: '0 .8rem', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { delay: i * 60, duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' }));
+  heading.forEach((h, i) => A(h, [{ opacity: 0, translate: '0 .8rem' }, { opacity: 1, translate: '0 0' }], { delay: i * 60, duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' }));
   // where must the pencil go so its eraser (at 91.8%, 10.2% of the image) lands on the extra "s", upside down and smaller?
   const pr = pencil.getBoundingClientRect(), er = extra.getBoundingClientRect();
   const s = Math.min(1, Math.max(.32, (er.height * 2.6) / pr.height));      // scale so the eraser is about letter size
